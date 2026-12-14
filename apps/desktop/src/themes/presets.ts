@@ -21,6 +21,7 @@
 import { THEME_PRESET_PALETTES } from '@hermes/shared'
 
 import { EMOJI_FALLBACK, THAI_SANS_FALLBACK } from './font-stacks'
+import { isMarouaneDevTheme, MAROUANEDEV_THEMES } from './marouanedev/themes'
 import { portalTheme } from './portal'
 import { skinToDesktopTheme } from './skin'
 import type { DesktopTheme, DesktopThemeTypography } from './types'
@@ -514,6 +515,7 @@ export const slateTheme: DesktopTheme = {
 
 export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
   portal: portalTheme,
+  ...MAROUANEDEV_THEMES,
   nous: nousTheme,
   github: githubTheme,
   catppuccin: catppuccinTheme,
@@ -548,7 +550,7 @@ export function defaultSkinName(portalShell: boolean): string {
  *  palette: classic neither lists nor paints it (its picker is main's), so a stored Portal pick
  *  reads as "no pick" there — classic paints its default and the pick returns with the redesign. */
 export function skinInShell(name: string, portalShell: boolean): boolean {
-  return portalShell || name !== PORTAL_SKIN_NAME
+  return portalShell || (name !== PORTAL_SKIN_NAME && !isMarouaneDevTheme(name))
 }
 
 /** Names that no longer resolve to a skin of their own. A stored pick of one

@@ -1,0 +1,368 @@
+/*
+ * MarouaneDev Liquid Glass UI Shell for Hermes Agent (Desktop & Webapp).
+ *
+ * Designed as a clean, isolated overlay imported once from `app/redesign/tokens/index.css`
+ * so rebasing on upstream NousResearch/hermes-agent stays virtually conflict-free.
+ *
+ * Adapts automatically to ALL themes:
+ * - The 5 MarouaneDev Liquid Glass themes (Obsidian Glass, Orbital, Prisme, Onyx, Crepuscule)
+ * - All built-in Hermes themes (Portal, Catppuccin, Everforest, Midnight, Noir, Slate, etc.)
+ * - Both Dark and Light color modes, plus reduced-transparency and reduced-motion fallbacks.
+ */
+
+@font-face {
+  font-family: 'MDV Manrope';
+  src: url('./fonts/manrope.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDV Instrument Serif';
+  src: url('./fonts/instrumentserif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDV Space Grotesk';
+  src: url('./fonts/spacegrotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDV Barlow Condensed';
+  src: url('./fonts/barlowcondensed.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDV IBM Plex Sans';
+  src: url('./fonts/ibmplexsans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDV IBM Plex Mono';
+  src: url('./fonts/ibmplexmono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ── Optical defaults (adapt dynamically to ANY active Hermes theme) ───────────────────────── */
+:root[data-shell='portal'] {
+  --mdv-glass-blur: 18px;
+  --mdv-glass-saturation: 145%;
+  --mdv-glass-opacity: 72%;
+  --mdv-glass-angle: 142deg;
+  --mdv-accent: var(--portal-surface-brand, var(--ui-accent, #8a9bff));
+  --mdv-accent-light: var(--portal-text-brand, var(--ui-accent, #bacbff));
+  --mdv-radius-control: 8px;
+  --mdv-radius-panel: 14px;
+  --mdv-radius-frame: 18px;
+  --mdv-ease-out: cubic-bezier(0.2, 0.75, 0.24, 1);
+  --mdv-ease-spring: cubic-bezier(0.22, 1.26, 0.34, 1);
+
+  /* Specular rim, highlight sheen & glass depth (Dark mode baseline) */
+  --mdv-glass-rim: color-mix(in srgb, var(--ui-base, #ffffff) 16%, color-mix(in srgb, var(--mdv-accent-light) 26%, transparent));
+  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent-light) 44%, color-mix(in srgb, var(--ui-base, #ffffff) 20%, transparent));
+  --mdv-glass-sheen: linear-gradient(
+    var(--mdv-glass-angle),
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  --mdv-glass-glow: radial-gradient(
+    ellipse 90% 60% at 86% 0%,
+    color-mix(in srgb, var(--mdv-accent-light) 15%, transparent),
+    transparent 62%
+  );
+  --mdv-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px rgba(0, 0, 0, 0.32);
+  --mdv-glass-shadow-subtle:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.22);
+  --mdv-glass-panel-bg:
+    var(--mdv-glass-sheen),
+    var(--mdv-glass-glow),
+    color-mix(in srgb, var(--ui-bg-elevated, var(--portal-surface-canvas)) var(--mdv-glass-opacity), transparent);
+  --mdv-glass-sidebar-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 28%),
+    color-mix(in srgb, var(--ui-bg-chrome, var(--portal-surface-canvas)) 78%, transparent);
+  --mdv-glass-composer-bg:
+    var(--mdv-glass-sheen),
+    color-mix(in srgb, var(--ui-bg-elevated, var(--portal-surface-canvas)) 82%, transparent);
+  --mdv-glass-floating-bg:
+    var(--mdv-glass-sheen),
+    var(--mdv-glass-glow),
+    color-mix(in srgb, var(--ui-bg-elevated, var(--portal-surface-canvas)) 86%, transparent);
+
+  /* Theme-adaptive ambient backdrop for ANY built-in Hermes theme */
+  --mdv-ambient-paint:
+    radial-gradient(
+      ellipse 72% 48% at 86% 2%,
+      color-mix(in srgb, var(--mdv-accent) 18%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 56% 42% at 10% 96%,
+      color-mix(in srgb, var(--mdv-accent-light) 12%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      var(--portal-surface-canvas),
+      color-mix(in srgb, var(--portal-surface-canvas) 84%, var(--ui-bg-elevated, var(--portal-surface-canvas)))
+    );
+
+  /* Unify Hermes portal radii & elevation shadows with Liquid Glass geometry */
+  --portal-radius-chip: 6px;
+  --portal-radius-control: var(--mdv-radius-control);
+  --portal-radius-card: 12px;
+  --portal-radius-surface: 10px;
+  --portal-radius-floating: 14px;
+  --portal-radius-panel: var(--mdv-radius-panel);
+  --portal-radius-composer: 16px;
+  --portal-radius-composer-control: 10px;
+  --portal-radius-frame: var(--mdv-radius-frame);
+  --portal-shadow-floating: var(--mdv-glass-shadow);
+  --portal-shadow-workspace: 0 12px 42px rgba(0, 0, 0, 0.34);
+  --portal-shadow-workspace-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ── Light Mode Liquid Glass calibration (luminous frosted glass, WCAG AA crispness) ────────── */
+:root[data-shell='portal']:not(.dark) {
+  --mdv-glass-opacity: 76%;
+  --mdv-glass-rim: color-mix(in srgb, var(--ui-base, #111111) 13%, color-mix(in srgb, var(--mdv-accent) 22%, transparent));
+  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent) 42%, transparent);
+  --mdv-glass-sheen: linear-gradient(
+    var(--mdv-glass-angle),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.22) 42%,
+    rgba(255, 255, 255, 0.08) 76%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  --mdv-glass-glow: radial-gradient(
+    ellipse 86% 56% at 86% 0%,
+    color-mix(in srgb, var(--mdv-accent) 12%, transparent),
+    transparent 62%
+  );
+  --mdv-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(15, 20, 35, 0.06),
+    0 12px 32px rgba(15, 20, 35, 0.12);
+  --mdv-glass-shadow-subtle:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 6px 18px rgba(15, 20, 35, 0.08);
+  --mdv-glass-panel-bg:
+    var(--mdv-glass-sheen),
+    var(--mdv-glass-glow),
+    color-mix(in srgb, #ffffff 74%, var(--portal-surface-canvas));
+  --mdv-glass-sidebar-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.18)),
+    color-mix(in srgb, var(--portal-surface-canvas) 82%, transparent);
+  --mdv-glass-composer-bg:
+    var(--mdv-glass-sheen),
+    color-mix(in srgb, #ffffff 82%, var(--portal-surface-canvas));
+  --mdv-glass-floating-bg:
+    var(--mdv-glass-sheen),
+    color-mix(in srgb, #ffffff 88%, var(--portal-surface-canvas));
+  --portal-shadow-workspace: 0 10px 28px rgba(15, 20, 35, 0.1);
+  --portal-shadow-workspace-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ── 1. Ambient Canvas (applies seamlessly to Desktop & Webapp across every theme) ──────────── */
+:root[data-shell='portal'] body,
+:root[data-shell='portal'] [data-contrib-shell],
+:root[data-shell='portal'] [data-overlay-surface][data-page-surface] {
+  background-image: var(--mdv-ambient-paint) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+
+/* ── 2. Sidebar, Navigation Rails & Developer Rail ──────────────────────────────────────────── */
+:root[data-shell='portal'] :is(
+  [data-tour='overlay-nav'],
+  .page-sidebar-panel,
+  [data-developer-rail]
+) {
+  background: var(--mdv-glass-sidebar-bg) !important;
+  border-color: var(--mdv-glass-rim) !important;
+  box-shadow: var(--mdv-glass-shadow-subtle);
+}
+
+/* Active navigation rows & agent tiles get a crisp specular glass pill */
+:root[data-shell='portal'] .portal-agent-chat {
+  border-radius: var(--mdv-radius-control);
+  border: 1px solid transparent;
+  transition:
+    background-color 160ms var(--mdv-ease-out),
+    border-color 160ms var(--mdv-ease-out),
+    transform 220ms var(--mdv-ease-spring);
+}
+:root[data-shell='portal'] .portal-agent-chat:hover {
+  border-color: var(--mdv-glass-rim);
+  background: color-mix(in srgb, var(--mdv-accent) 9%, var(--ui-row-hover-background, transparent));
+}
+:root[data-shell='portal'] .portal-agent-chat[aria-current='page'] {
+  border-color: var(--mdv-glass-rim-strong);
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--mdv-accent) 18%, transparent), transparent 68%),
+    var(--ui-row-active-background, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ── 3. Main Workspace Stage, Chat & Group Surfaces (high readability glass frame) ──────────── */
+:root[data-shell='portal'] :is([data-chat-surface], [data-room-surface]) {
+  background: color-mix(in srgb, var(--portal-surface-canvas) 66%, transparent);
+}
+
+/* User message bubbles & raised cards inside chats */
+:root[data-shell='portal'] :is(
+  [data-glass-raised],
+  [data-slot='aui_user-message-bubble'],
+  .portal-settings-card
+) {
+  background: var(--mdv-glass-panel-bg);
+  border: 1px solid var(--mdv-glass-rim);
+  border-radius: var(--mdv-radius-panel);
+  box-shadow: var(--mdv-glass-shadow-subtle);
+}
+
+/* ── 4. Floating Composer Dock (Chat & Group Chat) ──────────────────────────────────────────── */
+:root[data-shell='portal'] :is(
+  [data-slot='composer-dock'][data-redesigned-composer],
+  [data-room-composer-surface]
+) {
+  background: var(--mdv-glass-composer-bg) !important;
+  border: 1px solid var(--mdv-glass-rim) !important;
+  border-radius: var(--portal-radius-composer) !important;
+  box-shadow: var(--mdv-glass-shadow) !important;
+  transition:
+    border-color 180ms var(--mdv-ease-out),
+    box-shadow 220ms var(--mdv-ease-out);
+}
+:root[data-shell='portal'] :is(
+  [data-slot='composer-dock'][data-redesigned-composer]:focus-within,
+  [data-room-composer-surface]:focus-within
+) {
+  border-color: var(--mdv-glass-rim-strong) !important;
+  box-shadow:
+    var(--mdv-glass-shadow),
+    0 0 0 2px color-mix(in srgb, var(--mdv-accent) 26%, transparent) !important;
+}
+
+/* ── 5. Floating Overlays, Dialogs, Menus, Model Picker & Tooltips ──────────────────────────── */
+:root[data-shell='portal'] :is(
+  [data-slot='dialog-content'],
+  [data-slot='popover-content'],
+  [data-slot='dropdown-menu-content'],
+  [data-slot='dropdown-menu-sub-content'],
+  [data-slot='context-menu-content'],
+  [data-slot='context-menu-sub-content'],
+  [data-slot='select-content'],
+  [data-slot='tooltip-content'],
+  [data-model-picker-surface='true'],
+  .hermes-floating-surface
+) {
+  background: var(--mdv-glass-floating-bg) !important;
+  border: 1px solid var(--mdv-glass-rim) !important;
+  border-radius: var(--portal-radius-floating) !important;
+  box-shadow: var(--mdv-glass-shadow) !important;
+}
+
+/* ── 6. Status Bar, Toolbars & Chips ────────────────────────────────────────────────────────── */
+:root[data-shell='portal'] :is([data-slot='portal-status-bar'], [data-slot='page-toolbar']) {
+  background: var(--mdv-glass-sidebar-bg) !important;
+  border-color: var(--mdv-glass-rim) !important;
+}
+:root[data-shell='portal'] [data-slot='portal-status-bar-chip'] {
+  border: 1px solid var(--mdv-glass-rim);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-bg-elevated, transparent) 55%, transparent);
+}
+
+/* ── 7. Backdrop Blur optical layer (progressive enhancement) ───────────────────────────────── */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-shell='portal'] :is(
+    [data-tour='overlay-nav'],
+    .page-sidebar-panel,
+    [data-developer-rail],
+    [data-slot='composer-dock'][data-redesigned-composer],
+    [data-room-composer-surface],
+    [data-slot='dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-model-picker-surface='true'],
+    [data-slot='portal-status-bar'],
+    [data-glass-raised],
+    .hermes-floating-surface
+  ) {
+    -webkit-backdrop-filter: blur(var(--mdv-glass-blur)) saturate(var(--mdv-glass-saturation));
+    backdrop-filter: blur(var(--mdv-glass-blur)) saturate(var(--mdv-glass-saturation));
+  }
+}
+
+/* ── 8. Tactile Spring Micro-Interaction on Interactive Controls ────────────────────────────── */
+:root[data-shell='portal'] :is(button, [role='tab']):not(:disabled) {
+  transition:
+    background-color 150ms var(--mdv-ease-out),
+    border-color 150ms var(--mdv-ease-out),
+    color 150ms var(--mdv-ease-out),
+    box-shadow 180ms var(--mdv-ease-out);
+}
+:root[data-shell='portal'] :is(button, [role='tab']):active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* ── 9. Accessibility & Optical Fallbacks (eia-verre-ui-react) ──────────────────────────────── */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-shell='portal'] :is(
+    [data-tour='overlay-nav'],
+    .page-sidebar-panel,
+    [data-developer-rail],
+    [data-slot='composer-dock'][data-redesigned-composer],
+    [data-room-composer-surface],
+    [data-slot='dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-model-picker-surface='true'],
+    [data-slot='portal-status-bar'],
+    [data-glass-raised],
+    .hermes-floating-surface
+  ) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--ui-bg-elevated, var(--portal-surface-canvas)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-shell='portal'] :is(button, [role='tab'], .portal-agent-chat) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-shell='portal'] :is(
+    [data-slot='composer-dock'][data-redesigned-composer],
+    [data-slot='dialog-content'],
+    [data-slot='popover-content'],
+    .portal-settings-card
+  ) {
+    border-color: ButtonText !important;
+    box-shadow: none !important;
+  }
+}
