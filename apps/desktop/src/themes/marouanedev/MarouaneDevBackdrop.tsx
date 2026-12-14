@@ -132,9 +132,9 @@ export function MarouaneDevBackdrop({ optics }: { optics: BackdropOptics }) {
 
       const width = window.innerWidth || 1280
       const height = window.innerHeight || 800
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.25, 1100 / Math.max(width, 1))
-      const pxW = Math.max(1, Math.round(width * ratio))
-      const pxH = Math.max(1, Math.round(height * ratio))
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+      const pxW = Math.max(1, Math.min(2560, Math.round(width * ratio)))
+      const pxH = Math.max(1, Math.min(1600, Math.round(height * ratio)))
 
       if (canvas.width !== pxW || canvas.height !== pxH) {
         canvas.width = pxW

@@ -56,6 +56,15 @@ function buildOpticalCSS(v: OpticalVars): string {
       --mdv-accent-light: ${v.accentLight};
       --mdv-action-gradient: linear-gradient(110deg, ${v.accent} 14%, ${v.accentLight});
       --mdv-action-ink: ${v.groundDark};
+      --portal-raw-accent: ${v.accent};
+      --portal-raw-accent-on: ${v.groundDark};
+      --portal-raw-accent-ink-dark: ${v.accentLight};
+      --portal-raw-accent-ink-light: ${v.accent};
+      --portal-surface-brand: ${v.accent};
+      --portal-text-on-brand: ${v.groundDark};
+      --portal-text-brand: ${v.accentLight};
+      --portal-composer-cta-fill: linear-gradient(110deg, ${v.accent} 14%, ${v.accentLight});
+      --portal-composer-cta-ink: ${v.groundDark};
       --mdv-radius-control: ${v.radiusControl};
       --mdv-radius-panel: ${v.radiusPanel};
       --mdv-radius-frame: ${v.radiusFrame};

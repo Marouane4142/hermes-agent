@@ -4,12 +4,13 @@
  * Isolated overlay imported once from `app/redesign/tokens/index.css` and paired with
  * `MarouaneDevBridge` (WebGL optical field + SVG edge refraction + live Admin theme sync).
  *
- * Works seamlessly across:
- * - BOTH Classic & Portal shells
- * - All 5 MarouaneDev themes synced live with http://localhost:3002/?section=appearance
- *   (Prisme, Obsidian Glass, Orbital, Onyx, Crepuscule)
- * - Every native Hermes theme (Portal, Nous, Catppuccin, GitHub, Midnight, etc.)
- * - Dark & Light modes, plus reduced-motion, reduced-transparency, and forced-colors fallbacks.
+ * Calibrated directly against live rendered 1440x900 Portal & Classic DOM structures:
+ * - Zero opaque inner walls blocking the WebGL optical ribbons & architectural grid
+ * - Single unified frosted glass workspace frame (`[data-tree-group][data-zone-pane]`)
+ * - Single clean floating Liquid Glass composer capsule (`[data-slot='composer-surface']`)
+ *   with zero outer-dock double-border and zero bottom-edge clipping
+ * - Theme-harmonized brand accent & glowing gradient CTA button (no `#0000ff` clash)
+ * - Generous tab pill width, luminous glass nav capsules, crisp WCAG AA+ readability
  */
 
 @font-face {
@@ -52,7 +53,7 @@
 @keyframes mdv-glass-enter {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.985);
+    transform: translateY(5px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -62,18 +63,18 @@
 
 /* ── 0. Global Optical Tokens (Dark baseline — adapts live to every theme) ──────────────────── */
 :root {
-  --mdv-glass-blur: 20px;
-  --mdv-glass-saturation: 162%;
-  --mdv-glass-opacity: 64%;
+  --mdv-glass-blur: 22px;
+  --mdv-glass-saturation: 168%;
+  --mdv-glass-opacity: 60%;
   --mdv-glass-angle: 142deg;
-  --mdv-accent: var(--dt-primary, var(--portal-surface-brand, var(--ui-accent, #bb8afc)));
-  --mdv-accent-light: var(--dt-ring, var(--portal-text-brand, var(--ui-accent, #f77cb5)));
+  --mdv-accent: var(--dt-primary, var(--ui-accent, #bb8afc));
+  --mdv-accent-light: var(--dt-ring, var(--ui-accent, #f77cb5));
   --mdv-action-gradient: linear-gradient(110deg, var(--mdv-accent) 14%, var(--mdv-accent-light));
   --mdv-action-ink: #0b0b0c;
-  --mdv-canvas-base: var(--dt-background, var(--portal-surface-canvas, #100c1b));
-  --mdv-surface-base: var(--dt-card, var(--ui-bg-elevated, #211734));
-  --mdv-chrome-base: var(--sidebar, var(--ui-bg-chrome, #161026));
-  --mdv-ink-base: var(--dt-foreground, var(--ui-base, #f9effb));
+  --mdv-canvas-base: var(--dt-background, #100c1b);
+  --mdv-surface-base: var(--dt-card, #211734);
+  --mdv-chrome-base: var(--sidebar, #161026);
+  --mdv-ink-base: var(--dt-foreground, #f9effb);
   --mdv-font-display: 'MDV Space Grotesk', 'MDV Manrope', system-ui, sans-serif;
   --mdv-font-editorial: 'MDV Space Grotesk', 'MDV Manrope', system-ui, sans-serif;
   --mdv-radius-control: 10px;
@@ -82,15 +83,15 @@
   --mdv-ease-out: cubic-bezier(0.2, 0.75, 0.24, 1);
   --mdv-ease-spring: cubic-bezier(0.22, 1.26, 0.34, 1);
 
-  /* Specular glass rim, chromatic sheen & edge light */
-  --mdv-glass-rim: color-mix(in srgb, #ffffff 17%, color-mix(in srgb, var(--mdv-accent-light) 32%, transparent));
-  --mdv-glass-rim-soft: color-mix(in srgb, #ffffff 10%, color-mix(in srgb, var(--mdv-accent) 18%, transparent));
-  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent-light) 60%, color-mix(in srgb, #ffffff 28%, transparent));
+  /* Specular glass rim, diagonal refraction sheen & ambient edge light */
+  --mdv-glass-rim: color-mix(in srgb, #ffffff 18%, color-mix(in srgb, var(--mdv-accent-light) 34%, transparent));
+  --mdv-glass-rim-soft: color-mix(in srgb, #ffffff 11%, color-mix(in srgb, var(--mdv-accent) 22%, transparent));
+  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent-light) 64%, color-mix(in srgb, #ffffff 30%, transparent));
   --mdv-glass-sheen: linear-gradient(
     var(--mdv-glass-angle),
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.025) 36%,
-    transparent 70%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 68%,
     rgba(255, 255, 255, 0.08) 100%
   );
   --mdv-glass-glow: radial-gradient(
@@ -99,21 +100,27 @@
     transparent 62%
   );
   --mdv-glass-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
     inset 0 -1px 5px color-mix(in srgb, var(--mdv-accent) 18%, transparent),
-    0 18px 44px rgba(0, 0, 0, 0.42);
+    0 16px 40px rgba(0, 0, 0, 0.44);
   --mdv-glass-shadow-subtle:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    0 10px 28px rgba(0, 0, 0, 0.28);
+    0 10px 26px rgba(0, 0, 0, 0.28);
 
-  /* Calibrated frosted glass surfaces letting WebGL light ribbons & grid shine cleanly through */
-  --mdv-glass-sidebar-bg:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075), transparent 22%, rgba(255, 255, 255, 0.02) 100%),
-    color-mix(in srgb, var(--mdv-chrome-base) 58%, transparent);
-  --mdv-glass-stage-bg:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 16%),
-    color-mix(in srgb, var(--mdv-canvas-base) 52%, transparent);
+  /* Calibrated translucent frosted glass layers so WebGL ribbons & grid breathe cleanly through */
+  --mdv-glass-rail-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 22%, rgba(255, 255, 255, 0.02) 100%),
+    color-mix(in srgb, var(--mdv-chrome-base) 42%, transparent);
+  --mdv-glass-workspace-bg:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      transparent 34%,
+      color-mix(in srgb, var(--mdv-accent) 7%, transparent) 100%
+    ),
+    radial-gradient(ellipse 68% 44% at 86% 0%, color-mix(in srgb, var(--mdv-accent-light) 12%, transparent), transparent 60%),
+    color-mix(in srgb, var(--mdv-canvas-base) 56%, transparent);
   --mdv-glass-panel-bg:
     var(--mdv-glass-sheen),
     var(--mdv-glass-glow),
@@ -121,13 +128,13 @@
   --mdv-glass-composer-bg:
     var(--mdv-glass-sheen),
     var(--mdv-glass-glow),
-    color-mix(in srgb, var(--mdv-surface-base) 70%, transparent);
+    color-mix(in srgb, var(--mdv-surface-base) 68%, transparent);
   --mdv-glass-floating-bg:
     var(--mdv-glass-sheen),
     var(--mdv-glass-glow),
     color-mix(in srgb, var(--mdv-surface-base) 82%, transparent);
 
-  /* CSS fallback ambient canvas (also layered under WebGL before first frame) */
+  /* CSS fallback ambient backdrop */
   --mdv-ambient-paint:
     radial-gradient(
       ellipse 70% 52% at 86% 6%,
@@ -141,40 +148,57 @@
     ),
     linear-gradient(165deg, var(--mdv-canvas-base), color-mix(in srgb, var(--mdv-canvas-base) 82%, var(--mdv-surface-base)));
 
-  /* Unify Hermes geometry & shadows with Liquid Glass */
+  /* Harmonize Hermes Portal brand/accent/CTA/text tokens with active theme */
+  --portal-raw-accent: var(--mdv-accent);
+  --portal-raw-accent-on: var(--mdv-action-ink);
+  --portal-raw-accent-ink-dark: var(--mdv-accent-light);
+  --portal-raw-accent-ink-light: var(--mdv-accent);
+  --portal-surface-brand: var(--mdv-accent);
+  --portal-text-on-brand: var(--mdv-action-ink);
+  --portal-text-brand: var(--mdv-accent-light);
+  --portal-composer-cta-fill: var(--mdv-action-gradient);
+  --portal-composer-cta-ink: var(--mdv-action-ink);
+
+  /* Boost muted/secondary text legibility on smoked glass (tool rows, skills, metadata) */
+  --portal-text-secondary: color-mix(in srgb, var(--mdv-ink-base) 80%, transparent);
+  --portal-text-tertiary: color-mix(in srgb, var(--mdv-ink-base) 72%, transparent);
+  --portal-text-quaternary: color-mix(in srgb, var(--mdv-ink-base) 66%, transparent);
+
+  /* Unify radii & shadows */
   --portal-radius-chip: 999px;
   --portal-radius-control: var(--mdv-radius-control);
   --portal-radius-card: 14px;
   --portal-radius-surface: 14px;
   --portal-radius-floating: 18px;
   --portal-radius-panel: var(--mdv-radius-panel);
-  --portal-radius-composer: 22px;
+  --portal-radius-composer: 20px;
   --portal-radius-composer-control: 999px;
   --portal-radius-frame: var(--mdv-radius-frame);
   --portal-shadow-floating: var(--mdv-glass-shadow);
-  --portal-shadow-workspace: 0 18px 48px rgba(0, 0, 0, 0.42);
-  --portal-shadow-workspace-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --portal-shadow-workspace: 0 22px 56px rgba(0, 0, 0, 0.44);
+  --portal-shadow-workspace-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.24);
 
-  /* Replace opaque Portal surface walls with calibrated glass veils */
-  --portal-sidebar-background: color-mix(in srgb, var(--mdv-chrome-base) 58%, transparent);
-  --portal-page-sidebar-background: color-mix(in srgb, var(--mdv-chrome-base) 58%, transparent);
-  --portal-surface-stage: color-mix(in srgb, var(--mdv-canvas-base) 52%, transparent);
-  --portal-surface-stage-veil: color-mix(in srgb, var(--mdv-canvas-base) 46%, transparent);
-  --portal-surface-stage-veil-conversation: color-mix(in srgb, var(--mdv-canvas-base) 58%, transparent);
-  --portal-page-background: color-mix(in srgb, var(--mdv-canvas-base) 50%, transparent);
-  --portal-composer-fill: color-mix(in srgb, var(--mdv-surface-base) 70%, transparent);
+  /* Clear opaque Portal & UI surface variables so no inner wall kills the glass */
+  --portal-sidebar-background: transparent;
+  --portal-page-sidebar-background: color-mix(in srgb, var(--mdv-chrome-base) 50%, transparent);
+  --portal-surface-stage: transparent;
+  --portal-surface-stage-veil: transparent;
+  --portal-surface-stage-veil-conversation: transparent;
+  --portal-page-background: transparent;
+  --portal-composer-fill: transparent;
+  --composer-fill: transparent;
 }
 
 /* ── Light Mode Liquid Glass calibration (luminous crystal glass, WCAG AA+ crispness) ───────── */
 :root:not(.dark) {
   --mdv-glass-opacity: 72%;
   --mdv-glass-rim: color-mix(in srgb, #0f1423 14%, color-mix(in srgb, var(--mdv-accent) 28%, transparent));
-  --mdv-glass-rim-soft: color-mix(in srgb, #0f1423 9%, transparent);
-  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent) 52%, transparent);
+  --mdv-glass-rim-soft: color-mix(in srgb, #0f1423 10%, transparent);
+  --mdv-glass-rim-strong: color-mix(in srgb, var(--mdv-accent) 54%, transparent);
   --mdv-glass-sheen: linear-gradient(
     var(--mdv-glass-angle),
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.34) 40%,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.36) 40%,
     rgba(255, 255, 255, 0.12) 74%,
     rgba(255, 255, 255, 0.56) 100%
   );
@@ -190,27 +214,26 @@
   --mdv-glass-shadow-subtle:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 8px 20px rgba(15, 20, 35, 0.08);
-  --mdv-glass-sidebar-bg:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.32)),
-    color-mix(in srgb, var(--mdv-chrome-base) 68%, transparent);
-  --mdv-glass-stage-bg:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2)),
-    color-mix(in srgb, var(--mdv-canvas-base) 56%, transparent);
+  --mdv-glass-rail-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25)),
+    color-mix(in srgb, var(--mdv-chrome-base) 54%, transparent);
+  --mdv-glass-workspace-bg:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24)),
+    color-mix(in srgb, var(--mdv-canvas-base) 62%, transparent);
   --mdv-glass-panel-bg:
     var(--mdv-glass-sheen),
     var(--mdv-glass-glow),
     color-mix(in srgb, #ffffff 74%, var(--mdv-canvas-base));
   --mdv-glass-composer-bg:
     var(--mdv-glass-sheen),
-    color-mix(in srgb, #ffffff 80%, var(--mdv-canvas-base));
+    color-mix(in srgb, #ffffff 82%, var(--mdv-canvas-base));
   --mdv-glass-floating-bg:
     var(--mdv-glass-sheen),
     color-mix(in srgb, #ffffff 88%, var(--mdv-canvas-base));
-  --portal-sidebar-background: color-mix(in srgb, #ffffff 68%, var(--mdv-canvas-base));
-  --portal-page-sidebar-background: color-mix(in srgb, #ffffff 68%, var(--mdv-canvas-base));
-  --portal-surface-stage: color-mix(in srgb, #ffffff 56%, var(--mdv-canvas-base));
-  --portal-page-background: color-mix(in srgb, #ffffff 56%, var(--mdv-canvas-base));
-  --portal-composer-fill: color-mix(in srgb, #ffffff 82%, var(--mdv-canvas-base));
+  --portal-text-secondary: color-mix(in srgb, var(--mdv-ink-base) 80%, transparent);
+  --portal-text-tertiary: color-mix(in srgb, var(--mdv-ink-base) 72%, transparent);
+  --portal-text-quaternary: color-mix(in srgb, var(--mdv-ink-base) 66%, transparent);
+  --portal-page-sidebar-background: color-mix(in srgb, #ffffff 66%, var(--mdv-canvas-base));
 }
 
 /* ── 1. Living WebGL Optical Backdrop & Architectural Coordinate Grid ───────────────────────── */
@@ -239,23 +262,23 @@
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.94;
+  opacity: 0.96;
 }
 
 .mdv-backdrop-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--mdv-accent-light) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--mdv-accent-light) 8%, transparent) 1px, transparent 1px);
-  background-size: 38px 38px;
-  mask-image: radial-gradient(ellipse 88% 82% at 54% 44%, #000 30%, transparent 100%);
-  opacity: 0.65;
+    linear-gradient(to right, color-mix(in srgb, var(--mdv-accent-light) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--mdv-accent-light) 9%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 92% 86% at 54% 46%, #000 34%, transparent 100%);
+  opacity: 0.72;
 }
 
 :root[data-mdv-theme='obsidian'] .mdv-backdrop-grid {
   background-image:
-    repeating-linear-gradient(90deg, transparent 0 32px, color-mix(in srgb, var(--mdv-accent-light) 9%, transparent) 32px 33px),
+    repeating-linear-gradient(90deg, transparent 0 32px, color-mix(in srgb, var(--mdv-accent-light) 10%, transparent) 32px 33px),
     repeating-linear-gradient(0deg, transparent 0 32px, color-mix(in srgb, var(--mdv-accent) 5%, transparent) 32px 33px);
   background-size: auto;
 }
@@ -264,9 +287,9 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 110% 100% at 50% 45%,
-    transparent 52%,
-    color-mix(in srgb, var(--mdv-canvas-base) 56%, transparent) 100%
+    ellipse 112% 102% at 50% 46%,
+    transparent 54%,
+    color-mix(in srgb, var(--mdv-canvas-base) 50%, transparent) 100%
   );
 }
 
@@ -284,18 +307,25 @@ body {
   isolation: isolate;
 }
 
-/* Keep outer app wrappers transparent so floating glass surfaces actually blur the live canvas */
+/* Remove ALL opaque inner shell wrappers so the frosted workspace panes actually reveal the WebGL art */
 #root > div,
+[data-slot='sidebar-wrapper'],
 [data-contrib-shell],
-[data-overlay-surface][data-page-surface] {
+[data-overlay-surface],
+[data-page-surface],
+[data-chat-surface],
+[data-room-surface],
+[data-slot='composer-bounds'],
+[class*='group/pane-header'] {
   background-color: transparent !important;
+  background-image: none !important;
 }
 
-/* ── 2. Editorial Display Typography (matches MarouaneDev themes.json) ──────────────────────── */
+/* ── 2. Editorial Display Typography & Landing Hero ─────────────────────────────────────────── */
 h1,
-.discovery-landing-greeting {
-  font-family: var(--mdv-font-display);
-  letter-spacing: -0.025em;
+.discovery-landing-heading {
+  font-family: var(--mdv-font-display) !important;
+  letter-spacing: -0.03em;
 }
 h2,
 h3 {
@@ -303,77 +333,175 @@ h3 {
   letter-spacing: -0.015em;
 }
 
-/* ── 3. Floating Frosted Glass Sidebar & Navigation Capsules ────────────────────────────────── */
+.discovery-landing-greeting {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 22px !important;
+}
+.discovery-landing-heading {
+  background: linear-gradient(120deg, var(--mdv-ink-base) 28%, var(--mdv-accent-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ── 3. Left Global Navigation Rail & Sidebars (Frosted Glass + Capsule Pills) ──────────────── */
+nav[data-slot='global-nav'].portal-rail {
+  background: var(--mdv-glass-rail-bg) !important;
+  border-right: 1px solid var(--mdv-glass-rim-soft) !important;
+}
+
+/* Harmonize the top-left Hermes emblem badge with the active MarouaneDev theme (no #0000ff clash) */
+[data-slot='global-nav-header'] > :first-child {
+  border-radius: 9px !important;
+  background: var(--mdv-action-gradient) !important;
+  color: var(--mdv-action-ink) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.52),
+    0 4px 16px color-mix(in srgb, var(--mdv-accent) 42%, transparent) !important;
+}
+[data-slot='global-nav-header'] > :first-child :is(svg, img) {
+  background: transparent !important;
+}
+[data-slot='global-nav-header'] > :first-child svg rect[fill='#0000ff' i],
+[data-slot='global-nav-header'] > :first-child svg rect[fill='#0053fd' i],
+[data-slot='global-nav-header'] > :first-child svg path[fill='#0000ff' i],
+[data-slot='global-nav-header'] > :first-child svg path[fill='#0053fd' i] {
+  fill: transparent !important;
+}
+.portal-nav-brand {
+  font-family: var(--mdv-font-display) !important;
+  letter-spacing: -0.02em;
+}
+
 aside,
+.portal-sidebar,
+[data-slot='chat-sidebar'],
 [data-sidebar='sidebar'],
 [data-tour='overlay-nav'],
 .page-sidebar-panel,
 [data-developer-rail] {
-  background: var(--mdv-glass-sidebar-bg) !important;
+  background: var(--mdv-glass-rail-bg) !important;
   border-color: var(--mdv-glass-rim) !important;
   box-shadow: var(--mdv-glass-shadow-subtle);
   transition:
-    background 280ms var(--mdv-ease-out),
-    border-color 280ms var(--mdv-ease-out);
+    background 260ms var(--mdv-ease-out),
+    border-color 260ms var(--mdv-ease-out);
 }
 
-/* Capsule pills on sidebar nav items & agent rows */
+/* Sleek glass capsule rows in global nav & sidebars */
+.portal-nav-row,
 .portal-agent-chat,
-[data-sidebar='menu-button'],
-aside nav a,
-aside nav button {
-  border-radius: 12px;
+[data-sidebar='menu-button'] {
+  border-radius: 11px !important;
   border: 1px solid transparent;
   transition:
     background-color 170ms var(--mdv-ease-out),
     border-color 170ms var(--mdv-ease-out),
     box-shadow 200ms var(--mdv-ease-out),
-    transform 240ms var(--mdv-ease-spring);
+    transform 220ms var(--mdv-ease-spring);
 }
 
+.portal-nav-row:hover,
 .portal-agent-chat:hover,
-[data-sidebar='menu-button']:hover,
-aside nav a:hover,
-aside nav button:hover {
-  border-color: var(--mdv-glass-rim-soft);
-  background: color-mix(in srgb, var(--mdv-accent) 13%, transparent);
+[data-sidebar='menu-button']:hover {
+  border-color: var(--mdv-glass-rim-soft) !important;
+  background: color-mix(in srgb, var(--mdv-accent) 14%, rgba(255, 255, 255, 0.04)) !important;
 }
 
+.portal-nav-row[aria-current='page'],
+.portal-nav-row[data-active='true'],
 .portal-agent-chat[aria-current='page'],
-[data-sidebar='menu-button'][data-active='true'],
-aside a[aria-current='page'],
-aside button[data-active='true'] {
+[data-sidebar='menu-button'][data-active='true'] {
   border-color: var(--mdv-glass-rim-strong) !important;
   background:
     linear-gradient(
       115deg,
-      color-mix(in srgb, var(--mdv-accent) 26%, transparent),
-      color-mix(in srgb, var(--mdv-accent-light) 14%, transparent) 62%,
+      color-mix(in srgb, var(--mdv-accent) 28%, transparent),
+      color-mix(in srgb, var(--mdv-accent-light) 16%, transparent) 66%,
       transparent 100%
     ),
-    color-mix(in srgb, var(--mdv-surface-base) 56%, transparent) !important;
+    color-mix(in srgb, var(--mdv-surface-base) 54%, transparent) !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.24),
-    0 4px 16px color-mix(in srgb, var(--mdv-accent) 18%, transparent);
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 4px 16px color-mix(in srgb, var(--mdv-accent) 22%, transparent) !important;
 }
 
-/* ── 4. Main Workspace Stage, Chat & Plugin Frames (Calm Smoked Reading Glass) ──────────────── */
-[data-chat-surface],
-[data-room-surface] {
-  background: var(--mdv-glass-stage-bg) !important;
-  transition: background 280ms var(--mdv-ease-out);
-}
-
+/* ── 4. Unified Floating Liquid Glass Workspace Frame & Tab Header ──────────────────────────── */
 [data-tree-group][data-zone-pane] {
-  background: var(--mdv-glass-stage-bg);
-  border: 1px solid var(--mdv-glass-rim-soft);
-  border-radius: var(--mdv-radius-frame);
-  box-shadow: var(--portal-shadow-workspace-highlight), var(--portal-shadow-workspace);
+  background: var(--mdv-glass-workspace-bg) !important;
+  border: 1px solid var(--mdv-glass-rim) !important;
+  border-radius: var(--mdv-radius-frame) !important;
+  box-shadow: var(--portal-shadow-workspace-highlight), var(--portal-shadow-workspace) !important;
+  overflow: hidden;
+  transition:
+    background 280ms var(--mdv-ease-out),
+    border-color 280ms var(--mdv-ease-out);
 }
 
-/* User message bubbles, raised cards, settings panels & code blocks */
+/* Subtle full-width glass divider edge-to-edge under the pane header */
+[data-tree-group][data-zone-pane] > div:first-child {
+  border-bottom: 1px solid var(--mdv-glass-rim-soft) !important;
+}
+
+/* Give tabs generous readable width (prevent premature 176px truncation) and signature floating capsule styling */
+[data-zone-tabstrip] [role='tab'],
+[role='tablist'] [role='tab'] {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: min(440px, 48vw) !important;
+  flex: 0 1 auto !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent;
+  padding-inline: 14px !important;
+  transition:
+    background 180ms var(--mdv-ease-out),
+    border-color 180ms var(--mdv-ease-out),
+    box-shadow 180ms var(--mdv-ease-out);
+}
+[data-zone-tabstrip] [role='tab'] [data-slot='pane-tab-label'] {
+  max-width: none !important;
+}
+[data-zone-tabstrip] [role='tab'][aria-selected='true'],
+[role='tablist'] [role='tab'][aria-selected='true'] {
+  border-color: var(--mdv-glass-rim) !important;
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--mdv-accent) 22%, transparent), transparent 72%),
+    color-mix(in srgb, var(--mdv-surface-base) 62%, transparent) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+/* ── 5. Messages, Tool Blocks, Code Cards & Settings Cards ──────────────────────────────────── */
+button.composer-human-message,
+.standalone-glass,
+[data-slot='aui_user-message-bubble'] {
+  background:
+    linear-gradient(
+      132deg,
+      color-mix(in srgb, var(--mdv-accent) 20%, transparent),
+      color-mix(in srgb, var(--mdv-accent-light) 10%, transparent) 48%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--mdv-surface-base) 62%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--mdv-accent-light) 38%, var(--mdv-glass-rim)) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.26) !important;
+}
+
+/* Crisp readable tool/skill disclosure rows */
+[data-slot='tool-block'],
+[data-slot='tool-block'] button,
+[data-slot='tool-block'] span {
+  color: color-mix(in srgb, var(--mdv-ink-base) 84%, transparent);
+}
+[data-slot='tool-block'] button:hover {
+  color: var(--mdv-ink-base);
+}
+
 [data-glass-raised],
-[data-slot='aui_user-message-bubble'],
 .portal-settings-card,
 [data-slot='code-card'],
 [data-slot='card'] {
@@ -383,66 +511,90 @@ aside button[data-active='true'] {
   box-shadow: var(--mdv-glass-shadow-subtle);
 }
 
-/* Subtle accent highlight on user messages so conversation hierarchy reads effortlessly */
-[data-slot='aui_user-message-bubble'] {
-  border-color: color-mix(in srgb, var(--mdv-accent-light) 36%, var(--mdv-glass-rim)) !important;
-  background:
-    linear-gradient(
-      132deg,
-      color-mix(in srgb, var(--mdv-accent) 18%, transparent),
-      color-mix(in srgb, var(--mdv-accent-light) 8%, transparent) 48%,
-      transparent 100%
-    ),
-    color-mix(in srgb, var(--mdv-surface-base) 74%, transparent) !important;
-}
-
-/* ── 5. Signature Floating Liquid Glass Composer Capsule ────────────────────────────────────── */
+/* ── 6. Single Clean Floating Liquid Glass Composer Capsule (Zero Double-Box, Zero Clip) ────── */
+/* Keep outer dock wrapper completely invisible and lifted cleanly above bottom edge */
+[data-slot='composer-dock'],
 [data-slot='composer-dock'][data-redesigned-composer],
 [data-slot='composer-dock'] > div,
+form[data-slot='composer-root'],
+.portal-composer-shell {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove dark fade scrim behind composer so capsule floats cleanly over luminous WebGL glass */
+[data-slot='composer-dock']::before,
+[data-slot='composer-dock'][data-redesigned-composer]::before,
+[data-slot='composer-fade'] {
+  display: none !important;
+  content: none !important;
+  background: transparent !important;
+}
+
+/* Harmonize bottom composer specular light edge with the active MarouaneDev theme */
+.portal-composer-edge {
+  background: var(--mdv-action-gradient) !important;
+  opacity: 0.58 !important;
+}
+[data-slot='composer-root']:focus-within .portal-composer-edge {
+  opacity: 0.96 !important;
+}
+
+[data-slot='composer-dock'][data-redesigned-composer]:not([data-popped-out]) {
+  padding-bottom: 20px !important;
+}
+
+/* Style ONLY the true inner composer capsule */
+[data-slot='composer-surface'],
 [data-room-composer-surface],
-[data-slot='aui_composer-root'],
-.aui-composer-root {
+[data-slot='aui_composer-root']:not([data-portal-composer]) {
   background: var(--mdv-glass-composer-bg) !important;
   border: 1px solid var(--mdv-glass-rim) !important;
   border-radius: var(--portal-radius-composer) !important;
   box-shadow: var(--mdv-glass-shadow) !important;
   transition:
     border-color 200ms var(--mdv-ease-out),
-    box-shadow 240ms var(--mdv-ease-out),
-    transform 240ms var(--mdv-ease-spring);
+    box-shadow 240ms var(--mdv-ease-out);
 }
 
-[data-slot='composer-dock'][data-redesigned-composer]:focus-within,
-[data-slot='composer-dock'] > div:focus-within,
-[data-room-composer-surface]:focus-within,
-[data-slot='aui_composer-root']:focus-within,
-.aui-composer-root:focus-within {
+/* Remove opaque internal backing div inside composer-surface so glass blur shines through */
+[data-slot='composer-surface'] > div.-z-10 {
+  background: transparent !important;
+}
+
+[data-slot='composer-surface']:focus-within,
+[data-room-composer-surface]:focus-within {
   border-color: var(--mdv-glass-rim-strong) !important;
   box-shadow:
     var(--mdv-glass-shadow),
     0 0 0 2px color-mix(in srgb, var(--mdv-accent) 34%, transparent),
-    0 0 34px color-mix(in srgb, var(--mdv-accent-light) 22%, transparent) !important;
+    0 0 32px color-mix(in srgb, var(--mdv-accent-light) 24%, transparent) !important;
 }
 
-/* Glowing signature gradient CTA on Send / Primary Composer Action buttons */
-[data-slot='composer-send'],
-button[type='submit'][data-slot='button'],
-[data-slot='composer-dock'] button[aria-label*='Send' i],
-[data-slot='composer-dock'] button[aria-label*='Envoyer' i] {
+/* Luminous gradient Send / Talk CTA inside composer */
+[data-slot='composer-surface'] button[aria-label*='Parler' i],
+[data-slot='composer-surface'] button[aria-label*='Talk' i],
+[data-slot='composer-surface'] button[aria-label*='Send' i],
+[data-slot='composer-surface'] button[aria-label*='Envoyer' i],
+[data-slot='composer-send'] {
   background: var(--mdv-action-gradient) !important;
   color: var(--mdv-action-ink) !important;
-  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.55),
-    0 6px 20px color-mix(in srgb, var(--mdv-accent) 42%, transparent) !important;
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 6px 20px color-mix(in srgb, var(--mdv-accent) 44%, transparent) !important;
 }
-[data-slot='composer-send']:hover:not(:disabled),
-button[type='submit'][data-slot='button']:hover:not(:disabled) {
-  filter: brightness(1.07);
+[data-slot='composer-surface'] button[aria-label*='Parler' i]:hover:not(:disabled),
+[data-slot='composer-surface'] button[aria-label*='Send' i]:hover:not(:disabled),
+[data-slot='composer-send']:hover:not(:disabled) {
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-/* ── 6. Floating Overlays, Modals, Dropdowns, Model Picker & Command Palette ────────────────── */
+/* ── 7. Floating Overlays, Dialogs, Menus, Model Picker & Tooltips ──────────────────────────── */
 [data-slot='dialog-content'],
 [data-slot='popover-content'],
 [data-slot='dropdown-menu-content'],
@@ -459,41 +611,42 @@ button[type='submit'][data-slot='button']:hover:not(:disabled) {
   border: 1px solid var(--mdv-glass-rim) !important;
   border-radius: var(--portal-radius-floating) !important;
   box-shadow: var(--mdv-glass-shadow) !important;
-  animation: mdv-glass-enter 210ms var(--mdv-ease-spring);
+  animation: mdv-glass-enter 200ms var(--mdv-ease-spring);
 }
 
-/* ── 7. Glass Status Bar, Toolbars & Refractive Capsule Chips ───────────────────────────────── */
-[data-slot='portal-status-bar'],
-[data-slot='page-toolbar'],
-[data-slot='statusbar'],
-footer[data-statusbar] {
-  background: var(--mdv-glass-sidebar-bg) !important;
-  border-color: var(--mdv-glass-rim-soft) !important;
+/* ── 8. Status Bar & Floating Mini Glass Chips ──────────────────────────────────────────────── */
+[data-slot='portal-status-bar'] {
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 [data-slot='portal-status-bar-chip'] {
-  border: 1px solid var(--mdv-glass-rim);
-  border-radius: 999px;
+  border: 1px solid var(--mdv-glass-rim) !important;
+  border-radius: 999px !important;
   background:
     var(--mdv-glass-sheen),
-    color-mix(in srgb, var(--mdv-surface-base) 62%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    color-mix(in srgb, var(--mdv-surface-base) 56%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 14px rgba(0, 0, 0, 0.25) !important;
 }
 
-/* ── 8. Real Frosted Backdrop Blur + Optical Saturation Layer ───────────────────────────────── */
+/* ── 9. Real Frosted Backdrop Blur + Optical Saturation Layer ───────────────────────────────── */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  nav[data-slot='global-nav'].portal-rail,
   aside,
+  .portal-sidebar,
+  [data-slot='chat-sidebar'],
   [data-sidebar='sidebar'],
   [data-tour='overlay-nav'],
   .page-sidebar-panel,
   [data-developer-rail],
-  [data-chat-surface],
-  [data-room-surface],
-  [data-slot='composer-dock'][data-redesigned-composer],
-  [data-slot='composer-dock'] > div,
+  [data-tree-group][data-zone-pane],
+  [data-slot='composer-surface'],
   [data-room-composer-surface],
-  [data-slot='aui_composer-root'],
-  .aui-composer-root,
+  button.composer-human-message,
+  .standalone-glass,
+  [data-slot='aui_user-message-bubble'],
   [data-slot='dialog-content'],
   [data-slot='popover-content'],
   [data-slot='dropdown-menu-content'],
@@ -504,9 +657,7 @@ footer[data-statusbar] {
   [data-slot='tooltip-content'],
   [data-slot='sheet-content'],
   [data-model-picker-surface='true'],
-  [data-slot='portal-status-bar'],
-  [data-slot='page-toolbar'],
-  [data-slot='aui_user-message-bubble'],
+  [data-slot='portal-status-bar-chip'],
   [data-glass-raised],
   .portal-settings-card,
   .hermes-floating-surface {
@@ -515,7 +666,7 @@ footer[data-statusbar] {
   }
 }
 
-/* ── 9. Tactile Spring Controls & Refined Glass Scrollbars ──────────────────────────────────── */
+/* ── 10. Tactile Spring Controls & Refined Glass Scrollbars ─────────────────────────────────── */
 :is(button, [role='tab']):not(:disabled) {
   transition:
     background-color 160ms var(--mdv-ease-out),
@@ -536,35 +687,35 @@ footer[data-statusbar] {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--mdv-accent-light) 28%, transparent);
+  background: color-mix(in srgb, var(--mdv-accent-light) 30%, transparent);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--mdv-accent-light) 54%, transparent);
+  background: color-mix(in srgb, var(--mdv-accent-light) 56%, transparent);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-/* ── 10. Accessibility & Optical Fallbacks (eia-verre-ui-react + espace-ia-concevoir-motion) ── */
+/* ── 11. Accessibility & Optical Fallbacks (eia-verre-ui-react + espace-ia-concevoir-motion) ── */
 @media (prefers-reduced-transparency: reduce) {
   .mdv-backdrop-canvas,
   .mdv-backdrop-grid {
     display: none !important;
   }
+  nav[data-slot='global-nav'].portal-rail,
   aside,
   [data-sidebar='sidebar'],
   [data-tour='overlay-nav'],
   .page-sidebar-panel,
   [data-developer-rail],
-  [data-chat-surface],
-  [data-room-surface],
-  [data-slot='composer-dock'][data-redesigned-composer],
-  [data-slot='composer-dock'] > div,
+  [data-tree-group][data-zone-pane],
+  [data-slot='composer-surface'],
   [data-room-composer-surface],
-  [data-slot='aui_composer-root'],
-  .aui-composer-root,
+  button.composer-human-message,
+  .standalone-glass,
+  [data-slot='aui_user-message-bubble'],
   [data-slot='dialog-content'],
   [data-slot='popover-content'],
   [data-slot='dropdown-menu-content'],
@@ -575,9 +726,7 @@ footer[data-statusbar] {
   [data-slot='tooltip-content'],
   [data-slot='sheet-content'],
   [data-model-picker-surface='true'],
-  [data-slot='portal-status-bar'],
-  [data-slot='page-toolbar'],
-  [data-slot='aui_user-message-bubble'],
+  [data-slot='portal-status-bar-chip'],
   [data-glass-raised],
   .portal-settings-card,
   .hermes-floating-surface {
@@ -597,7 +746,7 @@ footer[data-statusbar] {
   .hermes-floating-surface {
     animation: none !important;
   }
-  :is(button, [role='tab'], .portal-agent-chat, [data-sidebar='menu-button']) {
+  :is(button, [role='tab'], .portal-nav-row, .portal-agent-chat, [data-sidebar='menu-button']) {
     transition: none !important;
     transform: none !important;
   }
@@ -608,8 +757,7 @@ footer[data-statusbar] {
     display: none !important;
   }
   :is(
-    [data-slot='composer-dock'][data-redesigned-composer],
-    [data-slot='aui_composer-root'],
+    [data-slot='composer-surface'],
     [data-slot='dialog-content'],
     [data-slot='popover-content'],
     .portal-settings-card
