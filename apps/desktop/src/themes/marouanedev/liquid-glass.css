@@ -372,7 +372,9 @@ nav[data-slot='global-nav'].portal-rail {
 }
 .portal-nav-brand {
   font-family: var(--mdv-font-display) !important;
-  letter-spacing: -0.02em;
+  font-size: 0.92rem !important;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 
 aside,
@@ -525,12 +527,14 @@ form[data-slot='composer-root'],
   backdrop-filter: none !important;
 }
 
-/* Remove dark fade scrim behind composer so capsule floats cleanly over luminous WebGL glass */
+/* Remove ONLY the dark pseudo-element scrim behind composer; NEVER hide [data-slot='composer-fade'] which wraps the textarea! */
 [data-slot='composer-dock']::before,
-[data-slot='composer-dock'][data-redesigned-composer]::before,
-[data-slot='composer-fade'] {
+[data-slot='composer-dock'][data-redesigned-composer]::before {
   display: none !important;
   content: none !important;
+  background: transparent !important;
+}
+[data-slot='composer-fade'] {
   background: transparent !important;
 }
 
