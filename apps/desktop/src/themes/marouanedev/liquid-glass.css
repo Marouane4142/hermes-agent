@@ -283,6 +283,34 @@
   background-size: auto;
 }
 
+/* OLED Cosmos: true pure #000000 deep-space void — hide grid so crisp stars shine at infinite contrast */
+:root.dark[data-mdv-theme='oled'] {
+  --mdv-canvas-base: #000000;
+  --mdv-surface-base: #09090c;
+  --mdv-chrome-base: #000000;
+  --mdv-glass-rim: rgba(255, 255, 255, 0.18);
+  --mdv-glass-rim-soft: rgba(255, 255, 255, 0.1);
+  --mdv-glass-rim-strong: rgba(255, 255, 255, 0.62);
+  --mdv-glass-rail-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 22%),
+    rgba(0, 0, 0, 0.56);
+  --mdv-glass-workspace-bg:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 0%, transparent 32%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(3, 3, 5, 0.62);
+  --mdv-glass-composer-bg:
+    linear-gradient(146deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 72%, rgba(255, 255, 255, 0.06) 100%),
+    rgba(8, 8, 11, 0.74);
+  --mdv-glass-floating-bg:
+    linear-gradient(146deg, rgba(255, 255, 255, 0.1) 0%, transparent 55%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(7, 7, 10, 0.86);
+}
+:root[data-mdv-theme='oled'] .mdv-backdrop-grid {
+  display: none !important;
+}
+:root.dark[data-mdv-theme='oled'] .mdv-backdrop-vignette {
+  background: radial-gradient(ellipse 115% 105% at 50% 45%, transparent 62%, rgba(0, 0, 0, 0.68) 100%);
+}
+
 .mdv-backdrop-vignette {
   position: absolute;
   inset: 0;

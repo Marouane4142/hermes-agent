@@ -520,7 +520,95 @@ export const mdvCrepusculeTheme: DesktopTheme = {
   })
 }
 
-export type MarouaneDevAdminThemeId = 'obsidian' | 'orbital' | 'prisme' | 'onyx' | 'crepuscule'
+/**
+ * 6. OLED Cosmos — Noir absolu OLED (#000000), étoiles minimalistes et verre monochrome blanc pur.
+ */
+export const mdvOledTheme: DesktopTheme = {
+  name: 'mdv-oled',
+  label: 'MarouaneDev · OLED Cosmos',
+  description: 'Noir absolu OLED, ciel étoilé minimaliste et verre monochrome blanc pur — contraste infini',
+  colors: {
+    background: '#ffffff',
+    foreground: '#08080a',
+    card: '#fafafa',
+    cardForeground: '#08080a',
+    muted: '#f0f1f4',
+    mutedForeground: '#4b4f58',
+    popover: '#ffffff',
+    popoverForeground: '#08080a',
+    primary: '#111114',
+    primaryForeground: '#ffffff',
+    secondary: '#ededf0',
+    secondaryForeground: '#08080a',
+    accent: '#e8eaef',
+    accentForeground: '#08080a',
+    border: '#d6d9e0',
+    input: '#c2c6d0',
+    ring: '#111114',
+    midground: '#111114',
+    destructive: '#a61e24',
+    destructiveForeground: '#ffffff',
+    sidebarBackground: '#f7f8fa',
+    sidebarBorder: '#dfe2e8',
+    userBubble: '#ededf2',
+    userBubbleBorder: '#d2d6e0'
+  },
+  darkColors: {
+    background: '#000000',
+    foreground: '#ffffff',
+    card: '#0a0a0d',
+    cardForeground: '#ffffff',
+    muted: '#121216',
+    mutedForeground: '#b2bac6',
+    popover: '#08080b',
+    popoverForeground: '#ffffff',
+    primary: '#ffffff',
+    primaryForeground: '#000000',
+    secondary: '#141519',
+    secondaryForeground: '#ffffff',
+    accent: '#181a20',
+    accentForeground: '#ffffff',
+    border: '#252830',
+    input: '#323642',
+    ring: '#ffffff',
+    midground: '#ffffff',
+    composerRing: '#ffffff',
+    destructive: '#ff8f96',
+    destructiveForeground: '#1a0406',
+    sidebarBackground: '#000000',
+    sidebarBorder: '#1f222a',
+    userBubble: '#111216',
+    userBubbleBorder: '#2e323d'
+  },
+  typography: {
+    fontSans: sansStack('MDV Manrope', 'MDV Space Grotesk'),
+    fontMono: MDV_MONO,
+    lineHeight: '1.52',
+    letterSpacing: '-0.005em'
+  },
+  customCSS: buildOpticalCSS({
+    blur: '20px',
+    saturation: '112%',
+    opacity: '64%',
+    angle: '146deg',
+    radiusControl: '10px',
+    radiusPanel: '16px',
+    radiusFrame: '20px',
+    displayFont: 'MDV Space Grotesk',
+    editorialFont: 'MDV Space Grotesk',
+    bodyFont: 'MDV Manrope',
+    accent: '#ffffff',
+    accentLight: '#d6deeb',
+    groundDark: '#000000',
+    surfaceDark: '#0a0a0d',
+    groundLight: '#ffffff',
+    surfaceLight: '#f4f5f8',
+    extraDarkAmbient:
+      'radial-gradient(1.3px 1.3px at 14% 20%, rgba(255, 255, 255, 0.85), transparent 60%), radial-gradient(1px 1px at 32% 72%, rgba(214, 222, 235, 0.7), transparent 60%), radial-gradient(1.4px 1.4px at 58% 16%, rgba(255, 255, 255, 0.9), transparent 60%), radial-gradient(1px 1px at 78% 38%, rgba(255, 255, 255, 0.72), transparent 60%), radial-gradient(1.2px 1.2px at 88% 78%, rgba(214, 222, 235, 0.8), transparent 60%)'
+  })
+}
+
+export type MarouaneDevAdminThemeId = 'obsidian' | 'orbital' | 'prisme' | 'onyx' | 'crepuscule' | 'oled'
 
 export interface MarouaneDevThemeOptics {
   darkBase: string
@@ -572,6 +660,14 @@ export const MDV_THEME_OPTICS: Record<string, MarouaneDevThemeOptics> = {
     glow: '#dfc58a',
     shape: 4,
     speed: 0.81
+  },
+  'mdv-oled': {
+    darkBase: '#000000',
+    lightBase: '#ffffff',
+    accent: '#ffffff',
+    glow: '#d6deeb',
+    shape: 5,
+    speed: 0.72
   }
 }
 
@@ -580,7 +676,8 @@ export const MAROUANEDEV_THEMES: Record<string, DesktopTheme> = {
   'mdv-orbital': mdvOrbitalTheme,
   'mdv-prisme': mdvPrismeTheme,
   'mdv-onyx': mdvOnyxTheme,
-  'mdv-crepuscule': mdvCrepusculeTheme
+  'mdv-crepuscule': mdvCrepusculeTheme,
+  'mdv-oled': mdvOledTheme
 }
 
 export const MAROUANEDEV_THEME_NAMES = new Set(Object.keys(MAROUANEDEV_THEMES))

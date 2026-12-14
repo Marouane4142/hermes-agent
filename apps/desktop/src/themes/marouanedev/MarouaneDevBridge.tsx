@@ -6,7 +6,14 @@ import type { DesktopTheme } from '@/themes/types'
 import { type BackdropOptics, MarouaneDevBackdrop } from './MarouaneDevBackdrop'
 import { MDV_THEME_OPTICS, type MarouaneDevAdminThemeId } from './themes'
 
-const VALID_ADMIN_THEMES = new Set<MarouaneDevAdminThemeId>(['obsidian', 'orbital', 'prisme', 'onyx', 'crepuscule'])
+const VALID_ADMIN_THEMES = new Set<MarouaneDevAdminThemeId>([
+  'obsidian',
+  'orbital',
+  'prisme',
+  'onyx',
+  'crepuscule',
+  'oled'
+])
 const LAST_SYNCED_ADMIN_KEY = 'mdv.hermes.lastAdminTheme.v1'
 const POLL_INTERVAL_MS = 3500
 

@@ -28,7 +28,48 @@ const opticalFragment = `
     return mat2(c, -s, s, c);
   }
 
+  float starHash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float starLayer(vec2 uv, float scale, float density, float t) {
+    vec2 gv = fract(uv * scale) - 0.5;
+    vec2 id = floor(uv * scale);
+    float rnd = starHash(id);
+    if (rnd < density) return 0.0;
+    vec2 offset = vec2(starHash(id + 17.3) - 0.5, starHash(id + 53.7) - 0.5) * 0.64;
+    float d = length(gv - offset);
+    float twinkle = 0.52 + 0.48 * sin(t * (1.1 + fract(rnd * 21.3) * 2.2) + rnd * 62.83);
+    float size = mix(0.011, 0.036, fract(rnd * 89.7));
+    float core = smoothstep(size, 0.0, d);
+    float halo = exp(-32.0 * d) * 0.24 * fract(rnd * 41.3);
+    return (core + halo) * twinkle;
+  }
+
   vec3 field(vec2 p) {
+    if (signatureMode > 4.5) {
+      vec2 drift = vec2(time * 0.006, -time * 0.003);
+      float farStars = starLayer(p * 1.9 + drift * 0.35 + vec2(9.2, 4.1), 42.0, 0.94, time * 0.6) * 0.48;
+      float midStars = starLayer(p * 1.3 - drift * 0.55 + vec2(3.4, 7.8), 28.0, 0.91, time * 0.85) * 0.72;
+      float nearStars = starLayer(p + drift, 17.0, 0.90, time) * 1.0;
+      float stars = nearStars + midStars + farStars;
+
+      // Delicate celestial eclipse horizon arc (monochrome silver-white on pure OLED #000000)
+      vec2 ecl = rotate2d(0.24) * (p - vec2(0.42, 0.10));
+      float orbit = length(ecl * vec2(0.84, 1.56));
+      float eclipseArc = exp(-48.0 * abs(orbit - 0.45))
+                       * (0.18 + 0.42 * smoothstep(-0.25, 0.52, ecl.x));
+      float subtleNebula = exp(-5.2 * abs(p.y + 0.14 * sin(p.x * 1.8 - time * 0.22))) * 0.022;
+
+      if (lightMode > 0.5) {
+        return clamp(vec3(0.985) - vec3(stars * 0.35 + eclipseArc * 0.22 + subtleNebula), 0.0, 1.0);
+      }
+      vec3 starInk = mix(vec3(1.0), glow, 0.28);
+      return clamp(starInk * (stars + eclipseArc * 0.46 + subtleNebula), 0.0, 1.0);
+    }
+
     vec2 q = rotate2d(-0.16) * p;
     float bend = 0.18 * sin(q.x * 2.35 - time * 0.65)
                + 0.08 * cos(q.x * 4.4 + time * 0.5);
@@ -102,7 +143,7 @@ const opticalFragment = `
       float refraction = 0.016 + 0.085 * edge;
       vec2 offset = normal * refraction;
       vec3 lens = field(p - offset);
-      float dispersion = signatureMode > 0.5 && signatureMode < 1.5 ? 1.95 : 1.38;
+      float dispersion = signatureMode > 4.5 ? 1.04 : (signatureMode > 0.5 && signatureMode < 1.5 ? 1.95 : 1.38);
       vec3 spectrum = field(p - offset * dispersion + vec2(0.002, 0.005));
       lens = vec3(spectrum.r, lens.g, mix(lens.b, spectrum.b, 0.34));
 
