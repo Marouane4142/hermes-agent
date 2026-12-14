@@ -47,7 +47,7 @@ function buildOpticalCSS(v: OpticalVars): string {
     : `radial-gradient(ellipse 70% 45% at 86% 2%, color-mix(in srgb, ${v.accent} 18%, transparent), transparent 60%), radial-gradient(ellipse 52% 40% at 8% 96%, color-mix(in srgb, ${v.accentLight} 16%, transparent), transparent 64%), linear-gradient(165deg, ${v.groundLight}, ${v.surfaceLight})`
 
   return `
-    :root[data-shell='portal'] {
+    :root {
       --mdv-glass-blur: ${v.blur};
       --mdv-glass-saturation: ${v.saturation};
       --mdv-glass-opacity: ${v.opacity};
@@ -60,13 +60,15 @@ function buildOpticalCSS(v: OpticalVars): string {
       --portal-font-display: "${v.displayFont}", "${v.bodyFont}", system-ui, sans-serif;
       --portal-font-body: "${v.bodyFont}", system-ui, sans-serif;
       --portal-font-mono: "MDV IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+      --dt-font-sans: "${v.bodyFont}", system-ui, sans-serif;
+      --dt-font-mono: "MDV IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
       --portal-radius-control: ${v.radiusControl};
       --portal-radius-panel: ${v.radiusPanel};
       --portal-radius-frame: ${v.radiusFrame};
       --portal-skin-window: ${v.groundLight};
       --mdv-ambient-paint: ${lightAmbient};
     }
-    :root.dark[data-shell='portal'] {
+    :root.dark {
       --portal-skin-window: ${v.groundDark};
       --mdv-ambient-paint: ${darkAmbient};
     }

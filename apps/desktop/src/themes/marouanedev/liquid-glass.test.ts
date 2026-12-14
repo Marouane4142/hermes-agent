@@ -1,20 +1,22 @@
 import { contrastRatio } from '@hermes/shared/color'
 import { describe, expect, it } from 'vitest'
 
-import { BUILTIN_THEMES, skinInShell } from '../presets'
+import { BUILTIN_THEMES, defaultSkinName, skinInShell } from '../presets'
 import { isMarouaneDevTheme, MAROUANEDEV_THEMES } from './themes'
 
 const ALL_MDV = Object.values(MAROUANEDEV_THEMES)
 
 describe('MarouaneDev Liquid Glass themes', () => {
-  it('registers all 5 MarouaneDev themes in BUILTIN_THEMES', () => {
+  it('registers all 5 MarouaneDev themes in BUILTIN_THEMES across both Classic and Portal shells', () => {
     const expected = ['mdv-obsidian', 'mdv-orbital', 'mdv-prisme', 'mdv-onyx', 'mdv-crepuscule']
     for (const id of expected) {
       expect(BUILTIN_THEMES[id]).toBeDefined()
       expect(isMarouaneDevTheme(id)).toBe(true)
       expect(skinInShell(id, true)).toBe(true)
-      expect(skinInShell(id, false)).toBe(false)
+      expect(skinInShell(id, false)).toBe(true)
     }
+    expect(defaultSkinName(true)).toBe('mdv-obsidian')
+    expect(defaultSkinName(false)).toBe('mdv-obsidian')
   })
 
   it.each(ALL_MDV.flatMap(t => [

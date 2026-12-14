@@ -21,7 +21,7 @@
 import { THEME_PRESET_PALETTES } from '@hermes/shared'
 
 import { EMOJI_FALLBACK, THAI_SANS_FALLBACK } from './font-stacks'
-import { isMarouaneDevTheme, MAROUANEDEV_THEMES } from './marouanedev/themes'
+import { MAROUANEDEV_THEMES } from './marouanedev/themes'
 import { portalTheme } from './portal'
 import { skinToDesktopTheme } from './skin'
 import type { DesktopTheme, DesktopThemeTypography } from './types'
@@ -534,23 +534,21 @@ export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
 export const BUILTIN_THEME_LIST = Object.values(BUILTIN_THEMES)
 
 /** Skin used when nothing is persisted or the persisted name is retired. */
-export const DEFAULT_SKIN_NAME = 'nous'
+export const DEFAULT_SKIN_NAME = 'mdv-obsidian'
 
-/** The redesigned shell's out-of-the-box skin: its Figma palette. */
+/** The redesigned shell's out-of-the-box skin: MarouaneDev Obsidian Glass. */
 export const PORTAL_SKIN_NAME = 'portal'
 
-/** The skin a window paints without an explicit pick. The default follows the
- *  shell, so flipping the redesign repaints an unchosen skin and leaves a chosen
- *  one alone; nothing is persisted by the flip itself. */
-export function defaultSkinName(portalShell: boolean): string {
-  return portalShell ? PORTAL_SKIN_NAME : DEFAULT_SKIN_NAME
+/** The skin a window paints without an explicit pick. Defaults to MarouaneDev Obsidian Glass
+ *  in both Classic and Portal shells so the Liquid Glass identity is immediate out of the box. */
+export function defaultSkinName(_portalShell: boolean): string {
+  return DEFAULT_SKIN_NAME
 }
 
-/** Whether `name` belongs to this shell's skin set. The Portal skin is the redesign's own
- *  palette: classic neither lists nor paints it (its picker is main's), so a stored Portal pick
- *  reads as "no pick" there — classic paints its default and the pick returns with the redesign. */
+/** Whether `name` belongs to this shell's skin set. All 5 MarouaneDev themes are available
+ *  in both Classic and Portal shells; only upstream's Portal skin stays Portal-gated. */
 export function skinInShell(name: string, portalShell: boolean): boolean {
-  return portalShell || (name !== PORTAL_SKIN_NAME && !isMarouaneDevTheme(name))
+  return portalShell || name !== PORTAL_SKIN_NAME
 }
 
 /** Names that no longer resolve to a skin of their own. A stored pick of one
