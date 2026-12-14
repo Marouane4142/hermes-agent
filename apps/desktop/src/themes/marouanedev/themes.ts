@@ -54,9 +54,13 @@ function buildOpticalCSS(v: OpticalVars): string {
       --mdv-glass-angle: ${v.angle};
       --mdv-accent: ${v.accent};
       --mdv-accent-light: ${v.accentLight};
+      --mdv-action-gradient: linear-gradient(110deg, ${v.accent} 14%, ${v.accentLight});
+      --mdv-action-ink: ${v.groundDark};
       --mdv-radius-control: ${v.radiusControl};
       --mdv-radius-panel: ${v.radiusPanel};
       --mdv-radius-frame: ${v.radiusFrame};
+      --mdv-font-display: "${v.displayFont}", "${v.bodyFont}", system-ui, sans-serif;
+      --mdv-font-editorial: "${v.editorialFont}", "${v.bodyFont}", system-ui, sans-serif;
       --portal-font-display: "${v.displayFont}", "${v.bodyFont}", system-ui, sans-serif;
       --portal-font-body: "${v.bodyFont}", system-ui, sans-serif;
       --portal-font-mono: "MDV IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
@@ -505,6 +509,61 @@ export const mdvCrepusculeTheme: DesktopTheme = {
     groundLight: '#fbf3f3',
     surfaceLight: '#f2e3e6'
   })
+}
+
+export type MarouaneDevAdminThemeId = 'obsidian' | 'orbital' | 'prisme' | 'onyx' | 'crepuscule'
+
+export interface MarouaneDevThemeOptics {
+  darkBase: string
+  lightBase: string
+  accent: string
+  glow: string
+  shape: number
+  speed: number
+}
+
+/** Exact optical shader parameters from MarouaneDev/packages/ui/src/appearance/themes.json */
+export const MDV_THEME_OPTICS: Record<string, MarouaneDevThemeOptics> = {
+  'mdv-orbital': {
+    darkBase: '#131725',
+    lightBase: '#f3f5fc',
+    accent: '#8a9bff',
+    glow: '#bacbff',
+    shape: 0,
+    speed: 0.9
+  },
+  'mdv-prisme': {
+    darkBase: '#100c1b',
+    lightBase: '#faf4fc',
+    accent: '#bb8afc',
+    glow: '#f77cb5',
+    shape: 1,
+    speed: 1.36
+  },
+  'mdv-onyx': {
+    darkBase: '#141818',
+    lightBase: '#f2f6f3',
+    accent: '#c8f570',
+    glow: '#7fad9e',
+    shape: 2,
+    speed: 1.1
+  },
+  'mdv-crepuscule': {
+    darkBase: '#211723',
+    lightBase: '#fbf3f3',
+    accent: '#f0aa8f',
+    glow: '#c496db',
+    shape: 3,
+    speed: 0.67
+  },
+  'mdv-obsidian': {
+    darkBase: '#0b0b0c',
+    lightBase: '#f5f3ee',
+    accent: '#c8a96b',
+    glow: '#dfc58a',
+    shape: 4,
+    speed: 0.81
+  }
 }
 
 export const MAROUANEDEV_THEMES: Record<string, DesktopTheme> = {

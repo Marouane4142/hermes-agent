@@ -33,6 +33,7 @@ import {
 import { writeBootPalette } from './boot-palette'
 import { $chatFontFamily, chosenChatFontFamily, resolveChatFontFamily } from './chat-font'
 import { harmonize, normalizeHex, readableInk } from './color'
+import { MarouaneDevBridge } from './marouanedev/MarouaneDevBridge'
 import {
   BUILTIN_THEME_LIST,
   DEFAULT_TYPOGRAPHY,
@@ -787,7 +788,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     ]
   )
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider value={value}>
+      <MarouaneDevBridge theme={paintedTheme} themeName={committedName} renderedMode={renderedMode} setTheme={setTheme} />
+      {children}
+    </ThemeContext.Provider>
+  )
 }
 
 export const useTheme = (): ThemeContextValue => useContext(ThemeContext)
