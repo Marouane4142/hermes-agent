@@ -81,7 +81,8 @@
   --mdv-radius-panel: 16px;
   --mdv-radius-frame: 20px;
   --mdv-ease-out: cubic-bezier(0.2, 0.75, 0.24, 1);
-  --mdv-ease-spring: cubic-bezier(0.22, 1.26, 0.34, 1);
+  --mdv-ease-spring: cubic-bezier(0.2, 0.75, 0.24, 1);
+  --glass-tint: color-mix(in srgb, var(--mdv-surface-base) 76%, transparent);
 
   /* Specular glass rim, diagonal refraction sheen & ambient edge light */
   --mdv-glass-rim: color-mix(in srgb, #ffffff 18%, color-mix(in srgb, var(--mdv-accent-light) 34%, transparent));
@@ -698,17 +699,23 @@ form[data-slot='composer-root'],
   }
 }
 
-/* ── 10. Tactile Spring Controls & Refined Glass Scrollbars ─────────────────────────────────── */
+/* ── 10. Calm Tactile Controls, Tabular Numerals & Quiet Scrollbars (unslop + liquid-glass) ── */
 :is(button, [role='tab']):not(:disabled) {
   transition:
     background-color 160ms var(--mdv-ease-out),
     border-color 160ms var(--mdv-ease-out),
     color 160ms var(--mdv-ease-out),
-    box-shadow 200ms var(--mdv-ease-out),
-    transform 220ms var(--mdv-ease-spring);
+    box-shadow 180ms var(--mdv-ease-out),
+    transform 160ms var(--mdv-ease-out);
 }
 :is(button, [role='tab']):active:not(:disabled) {
-  transform: scale(0.975);
+  transform: scale(0.985);
+}
+time,
+table td,
+table th,
+[data-slot='portal-status-bar-chip'] {
+  font-variant-numeric: tabular-nums;
 }
 
 ::-webkit-scrollbar {
@@ -719,13 +726,13 @@ form[data-slot='composer-root'],
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--mdv-accent-light) 30%, transparent);
+  background: color-mix(in srgb, var(--mdv-ink-base) 20%, transparent);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--mdv-accent-light) 56%, transparent);
+  background: color-mix(in srgb, var(--mdv-ink-base) 38%, transparent);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
