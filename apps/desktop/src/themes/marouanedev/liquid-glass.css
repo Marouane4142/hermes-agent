@@ -697,6 +697,12 @@ form[data-slot='composer-root'],
     -webkit-backdrop-filter: blur(var(--mdv-glass-blur)) saturate(var(--mdv-glass-saturation));
     backdrop-filter: blur(var(--mdv-glass-blur)) saturate(var(--mdv-glass-saturation));
   }
+
+  /* Avoid redundant full-viewport GPU blur behind opaque 60 FPS Archipel canvas */
+  [data-tree-group][data-zone-pane]:has(.mdv-archipel) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 /* ── 10. Calm Tactile Controls, Tabular Numerals & Quiet Scrollbars (unslop + liquid-glass) ── */
