@@ -113,6 +113,9 @@
   --mdv-glass-rail-bg:
     linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 22%, rgba(255, 255, 255, 0.02) 100%),
     color-mix(in srgb, var(--mdv-chrome-base) 42%, transparent);
+  --mdv-glass-sessions-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, transparent 26%, rgba(0, 0, 0, 0.14) 100%),
+    color-mix(in srgb, var(--mdv-chrome-base) 38%, transparent);
   --mdv-glass-workspace-bg:
     linear-gradient(
       148deg,
@@ -218,6 +221,9 @@
   --mdv-glass-rail-bg:
     linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25)),
     color-mix(in srgb, var(--mdv-chrome-base) 54%, transparent);
+  --mdv-glass-sessions-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.16)),
+    color-mix(in srgb, var(--mdv-chrome-base) 46%, transparent);
   --mdv-glass-workspace-bg:
     linear-gradient(150deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24)),
     color-mix(in srgb, var(--mdv-canvas-base) 62%, transparent);
@@ -295,6 +301,9 @@
   --mdv-glass-rail-bg:
     linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 22%),
     rgba(0, 0, 0, 0.56);
+  --mdv-glass-sessions-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 24%),
+    rgba(0, 0, 0, 0.48);
   --mdv-glass-workspace-bg:
     linear-gradient(150deg, rgba(255, 255, 255, 0.04) 0%, transparent 32%, rgba(255, 255, 255, 0.015) 100%),
     rgba(3, 3, 5, 0.62);
@@ -406,9 +415,7 @@ nav[data-slot='global-nav'].portal-rail {
   white-space: nowrap;
 }
 
-aside,
-.portal-sidebar,
-[data-slot='chat-sidebar'],
+aside:not(.portal-sidebar):not([data-slot='chat-sidebar']),
 [data-sidebar='sidebar'],
 [data-tour='overlay-nav'],
 .page-sidebar-panel,
@@ -419,6 +426,15 @@ aside,
   transition:
     background 260ms var(--mdv-ease-out),
     border-color 260ms var(--mdv-ease-out);
+}
+
+/* Discussions sidebar inside the unified shell: seamless, zero nested box border or double shadow */
+.portal-sidebar,
+[data-slot='chat-sidebar'] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Sleek glass capsule rows in global nav & sidebars */
@@ -459,21 +475,164 @@ aside,
     0 4px 16px color-mix(in srgb, var(--mdv-accent) 22%, transparent) !important;
 }
 
-/* ── 4. Unified Floating Liquid Glass Workspace Frame & Tab Header ──────────────────────────── */
-[data-tree-group][data-zone-pane] {
+/* ── 4. Single Unified Floating Liquid Glass Workspace Frame (Zero Pinched Seams) ───────────── */
+/* ONE outer rounded glass frame (`layout-tree`) wraps BOTH Discussions & Chat seamlessly.
+   Inner panes meet completely square along a razor-thin translucent divider (no `)(` double corners). */
+:root[data-shell='portal'] [data-slot='layout-tree'] {
   background: var(--mdv-glass-workspace-bg) !important;
   border: 1px solid var(--mdv-glass-rim) !important;
   border-radius: var(--mdv-radius-frame) !important;
   box-shadow: var(--portal-shadow-workspace-highlight), var(--portal-shadow-workspace) !important;
-  overflow: hidden;
+  overflow: clip !important;
   transition:
     background 280ms var(--mdv-ease-out),
     border-color 280ms var(--mdv-ease-out);
 }
 
-/* Subtle full-width glass divider edge-to-edge under the pane header */
-[data-tree-group][data-zone-pane] > div:first-child {
+/* Remove competing ::before/::after double-shadows on layout-cover so only layout-tree draws the rim */
+:root[data-shell='portal'] [data-slot='layout-cover']::before,
+:root[data-shell='portal'] [data-slot='layout-cover']::after {
+  box-shadow: none !important;
+}
+
+/* Inner panes inside layout-tree: completely flush & square — NO inner rounded corners or double borders */
+:root[data-shell='portal'] [data-slot='layout-tree'] [data-tree-group][data-zone-pane] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: clip;
+}
+
+/* Classic (non-portal) fallback keeps the single floating glass workspace frame */
+:root:not([data-shell='portal']) [data-tree-group][data-zone-pane] {
+  background: var(--mdv-glass-workspace-bg) !important;
+  border: 1px solid var(--mdv-glass-rim) !important;
+  border-radius: var(--mdv-radius-frame) !important;
+  box-shadow: var(--portal-shadow-workspace-highlight), var(--portal-shadow-workspace) !important;
+  overflow: hidden;
+}
+
+/* Subtle glass luminance separation + single razor-thin vertical seam for Discussions column */
+:root[data-shell='portal'] [data-slot='layout-tree'] [data-tree-group][data-zone-pane='sessions'] {
+  background: var(--mdv-glass-sessions-bg) !important;
+  border-inline-end: 1px solid var(--mdv-glass-rim-soft) !important;
+}
+
+/* Seamless flush Chat tab header (zero nested rounded inner box, single clean hairline bottom rule) */
+:root[data-shell='portal'] [data-tree-group][data-zone-pane] > [data-panel-header],
+:root[data-shell='portal'] [data-tree-group][data-zone-pane] > div:first-child {
+  border-top: 0 !important;
+  border-inline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%) !important;
+}
+:root[data-shell='portal'] [data-tree-group][data-zone-pane]:not([data-zone-pane='sessions']) > [data-panel-header],
+:root[data-shell='portal'] [data-tree-group][data-zone-pane]:not([data-zone-pane='sessions']) > div:first-child {
   border-bottom: 1px solid var(--mdv-glass-rim-soft) !important;
+}
+:root[data-shell='portal'] [data-tree-group][data-zone-pane='sessions'] > div:first-child {
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+:root[data-shell='portal'] [data-tree-group] > [data-panel-header]::after {
+  display: none !important;
+}
+
+/* ── 4b. Refined Liquid Glass Agent Cards & Sidebar Controls (Zero Harsh Dark Boxes) ────────── */
+.portal-sidebar .portal-new-session {
+  border-radius: 12px !important;
+  border: 1px solid var(--mdv-glass-rim-soft) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015)),
+    color-mix(in srgb, var(--mdv-surface-base) 42%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    border-color 180ms var(--mdv-ease-out),
+    background 180ms var(--mdv-ease-out),
+    box-shadow 180ms var(--mdv-ease-out);
+}
+.portal-sidebar .portal-new-session:hover {
+  border-color: var(--mdv-glass-rim) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px color-mix(in srgb, var(--mdv-accent) 16%, transparent);
+}
+
+/* Keep the machine wrapper transparent & airy so agents breathe directly on the frosted column */
+.portal-sidebar [data-slot='gateway-group'] {
+  background: transparent !important;
+  border: 0 !important;
+}
+.portal-sidebar [data-slot='gateway-group'][data-open='true'] > [data-slot='gateway-heading'] {
+  background: color-mix(in srgb, var(--mdv-chrome-base) 76%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 10px !important;
+}
+
+/* Sleek translucent glass agent accordion headers (replaces harsh CRT dark boxes) */
+.portal-sidebar [data-slot='agent-heading'] {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.012)),
+    color-mix(in srgb, var(--mdv-surface-base) 34%, transparent) !important;
+  border: 1px solid var(--mdv-glass-rim-soft) !important;
+  outline: none !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  transition:
+    background 180ms var(--mdv-ease-out),
+    border-color 180ms var(--mdv-ease-out),
+    box-shadow 180ms var(--mdv-ease-out);
+}
+.portal-sidebar [data-slot='agent-heading']::before {
+  opacity: 0 !important;
+  display: none !important;
+}
+.portal-sidebar [data-slot='agent-heading']:hover {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--mdv-accent) 14%, rgba(255, 255, 255, 0.08)), transparent 75%),
+    color-mix(in srgb, var(--mdv-surface-base) 46%, transparent) !important;
+  border-color: var(--mdv-glass-rim) !important;
+}
+.portal-sidebar [data-slot='agent-heading']:has([aria-expanded='true']),
+.portal-sidebar [data-slot='agent-group'][data-open='true'] > [data-slot='agent-heading'] {
+  background:
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--mdv-accent) 20%, transparent),
+      color-mix(in srgb, var(--mdv-accent-light) 9%, transparent) 60%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--mdv-surface-base) 44%, transparent) !important;
+  border-color: color-mix(in srgb, var(--mdv-accent-light) 42%, var(--mdv-glass-rim)) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 6px 18px color-mix(in srgb, var(--mdv-accent) 14%, transparent) !important;
+}
+.portal-sidebar .portal-agent-outline {
+  display: none !important;
+}
+
+/* Smooth glass session rows under each agent */
+.portal-sidebar .portal-session-row {
+  border-radius: 10px !important;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms var(--mdv-ease-out),
+    border-color 150ms var(--mdv-ease-out);
+}
+.portal-sidebar .portal-session-row:hover {
+  background: color-mix(in srgb, var(--mdv-accent) 12%, rgba(255, 255, 255, 0.04)) !important;
+  border-color: var(--mdv-glass-rim-soft);
+}
+.portal-sidebar .portal-session-row[aria-current='page'] {
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--mdv-accent) 22%, transparent), transparent 80%),
+    color-mix(in srgb, var(--mdv-surface-base) 52%, transparent) !important;
+  border-color: var(--mdv-glass-rim) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 /* Give tabs generous readable width (prevent premature 176px truncation) and signature floating capsule styling */
@@ -667,14 +826,13 @@ form[data-slot='composer-root'],
 /* ── 9. Real Frosted Backdrop Blur + Optical Saturation Layer ───────────────────────────────── */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   nav[data-slot='global-nav'].portal-rail,
-  aside,
-  .portal-sidebar,
-  [data-slot='chat-sidebar'],
+  aside:not(.portal-sidebar):not([data-slot='chat-sidebar']),
   [data-sidebar='sidebar'],
   [data-tour='overlay-nav'],
   .page-sidebar-panel,
   [data-developer-rail],
-  [data-tree-group][data-zone-pane],
+  :root[data-shell='portal'] [data-slot='layout-tree'],
+  :root:not([data-shell='portal']) [data-tree-group][data-zone-pane],
   [data-slot='composer-surface'],
   [data-room-composer-surface],
   button.composer-human-message,
@@ -699,6 +857,7 @@ form[data-slot='composer-root'],
   }
 
   /* Avoid redundant full-viewport GPU blur behind opaque 60 FPS Archipel canvas */
+  :root[data-shell='portal'] [data-slot='layout-tree']:has(.mdv-archipel),
   [data-tree-group][data-zone-pane]:has(.mdv-archipel) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
