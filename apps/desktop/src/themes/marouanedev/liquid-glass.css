@@ -481,16 +481,20 @@ aside:not(.portal-sidebar):not([data-slot='chat-sidebar']),
 
 /* ── 4. Full-Bleed Edge-to-Edge Seamless Liquid Glass Workspace (Zero Nested Window Frames) ─── */
 /* Override Portal's inset card gaps so the entire viewport is ONE unified edge-to-edge app. */
-:root[data-shell='portal'],
-:root[data-shell='portal'][data-portal-status-bar]:not([data-viewport-short], [data-virtual-keyboard='open']) {
+:root[data-shell='portal'] {
   --portal-workspace-inset-top: 0px !important;
   --portal-workspace-inset-end: 0px !important;
   --portal-workspace-inset-bottom: 0px !important;
   --portal-radius-frame: 0px !important;
 }
+:root[data-shell='portal'][data-portal-status-bar]:not([data-viewport-short], [data-virtual-keyboard='open']) {
+  --portal-workspace-inset-bottom: 28px !important;
+}
 
 :root[data-shell='portal'] [data-slot='layout-cover'] {
-  margin: 0 !important;
+  margin-block-start: 0 !important;
+  margin-inline-end: 0 !important;
+  margin-block-end: var(--portal-workspace-inset-bottom) !important;
 }
 
 :root[data-shell='portal'] [data-slot='layout-tree'] {
@@ -502,9 +506,9 @@ aside:not(.portal-sidebar):not([data-slot='chat-sidebar']),
   transition: background 280ms var(--mdv-ease-out);
 }
 
-/* Full-bleed route pages (Agents, Connexions, Bibliothèque, Routines, Paramètres, Plugins...) */
+/* Full-bleed route pages (Atlas, Archipel, Studio, Coffre, Agents, Paramètres...) sit cleanly above the 28px status bar */
 :root[data-shell='portal'] [data-overlay-surface][data-page-surface] {
-  padding: 0 !important;
+  padding: 0 0 var(--portal-workspace-inset-bottom) 0 !important;
 }
 :root[data-shell='portal'] [data-overlay-surface][data-page-surface] [data-glass-raised] {
   border: 0 !important;
@@ -769,7 +773,7 @@ form[data-slot='composer-root'],
 }
 
 [data-slot='composer-dock'][data-redesigned-composer]:not([data-popped-out]) {
-  padding-bottom: 42px !important;
+  padding-bottom: 18px !important;
 }
 
 /* Style ONLY the true inner composer capsule */
@@ -839,24 +843,54 @@ form[data-slot='composer-root'],
   animation: mdv-glass-enter 200ms var(--mdv-ease-spring);
 }
 
-/* ── 8. Status Bar & Floating Mini Glass Chips (Subtle corner overlay over full-bleed canvas) ── */
-:root[data-shell='portal'] [data-slot='portal-status-bar'],
+/* ── 8. Integrated Edge-to-Edge 28px Liquid Glass Status Bar (Linear / macOS style) ─────────── */
 :root[data-shell='portal'] [data-slot='portal-status-bar'][data-open] {
-  background: transparent !important;
-  border-color: transparent !important;
-  inset-block-end: 10px !important;
-  inset-inline-end: 14px !important;
+  inset-block-end: 0 !important;
+  inset-inline-start: var(--global-nav-width, 0px) !important;
+  inset-inline-end: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  height: 28px !important;
+  padding-inline: 12px !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  opacity: 1 !important;
+  background: var(--mdv-glass-sessions-bg) !important;
+  border-top: 1px solid color-mix(in srgb, var(--mdv-ink-base) 8%, transparent) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
 }
 
-[data-slot='portal-status-bar-chip'] {
-  border: 1px solid var(--mdv-glass-rim) !important;
+:root[data-shell='portal'] [data-slot='portal-status-bar']:not([data-open]) {
+  inset-block-end: 8px !important;
+  inset-inline-end: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+:root[data-shell='portal'] [data-slot='portal-status-bar'][data-open] [data-slot='portal-status-bar-chip'] {
+  height: 20px !important;
+  border: 1px solid color-mix(in srgb, var(--mdv-ink-base) 10%, transparent) !important;
   border-radius: 999px !important;
-  background:
-    var(--mdv-glass-sheen),
-    color-mix(in srgb, var(--mdv-surface-base) 56%, transparent) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  background: color-mix(in srgb, var(--mdv-surface-base) 36%, transparent) !important;
+  box-shadow: none !important;
+}
+
+:root[data-shell='portal'] [data-slot='portal-status-bar'][data-open] [data-slot='portal-status-bar-chip'] > * {
+  background: transparent !important;
+  padding: 0 7px !important;
+  line-height: 18px !important;
+}
+
+:root[data-shell='portal'] [data-slot='portal-status-bar'][data-open] [data-slot='portal-status-bar-toggle'] {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+}
+:root[data-shell='portal'] [data-slot='portal-status-bar'][data-open] [data-slot='portal-status-bar-toggle']:hover {
+  background: color-mix(in srgb, var(--mdv-ink-base) 10%, transparent) !important;
 }
 
 /* ── 9. Real Frosted Backdrop Blur + Optical Saturation Layer ───────────────────────────────── */
