@@ -57,7 +57,7 @@ function Invoke-InNode26 {
         return
     }
 
-    Write-Host "[Node local < 26] Execution dans le conteneur Node 26 (image nousresearch/hermes-agent:v1.0.2)..." -ForegroundColor Cyan
+    Write-Host "[Node local < 26] Execution dans le conteneur Node 26 (image nousresearch/hermes-agent:v1.0.6)..." -ForegroundColor Cyan
     $lockJson = Get-Content (Join-Path $RepoRoot "pm\lock.json") -Raw | ConvertFrom-Json
     $pnpmVer = [string]$lockJson.packages.pnpm.version
     if (-not $pnpmVer) { $pnpmVer = "12.0.0" }
@@ -68,7 +68,7 @@ function Invoke-InNode26 {
         -e "PNPM_STORE_DIR=/pnpm-store/store" `
         -w /work `
         --entrypoint bash `
-        nousresearch/hermes-agent:v1.0.2 `
+        nousresearch/hermes-agent:v1.0.6 `
         -c "$bootstrap && $ShellCommand"
     if ($LASTEXITCODE -ne 0) {
         throw "Execution Node 26 Docker echouee ($LASTEXITCODE)"
